@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app/main.py": {
+      "maxDuration": 60
+    },
+  "buildCommand": "uv run -m build --wheel",
+  "installCommand": "uv pip install -r requirements.txt",
+  "outputDirectory": "dist"
+  }
+}
