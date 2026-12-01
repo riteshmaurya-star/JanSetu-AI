@@ -1,0 +1,261 @@
+text,category,priority
+"Large pothole on MG Road near bus stop causing accidents daily",roads_transport,high
+"No water supply in Sector 15 for 3 days residents struggling",water_supply,high
+"Street light not working on Ring Road near market area",electricity,medium
+"Garbage not collected for a week in Colony Block B causing stench",sanitation,medium
+"Exposed live wire hanging near school playground extremely dangerous",electricity,critical
+"Gas leak reported near residential complex in Vasant Kunj",public_safety,critical
+"Stray dogs menacing children near Central Park every evening",public_safety,medium
+"Open manhole on national highway without any warning signs",roads_transport,critical
+"Sewage overflow in residential area of Gomti Nagar flooding streets",sanitation,high
+"Broken water pipeline flooding main street in Lajpat Nagar",water_supply,high
+"Road surface completely damaged after heavy rains in Nehru Colony",roads_transport,high
+"Water tanker not arriving in Rajouri Garden for past 5 days",water_supply,high
+"Frequent power cuts in Malviya Nagar lasting 4-5 hours daily",electricity,high
+"Dead animal carcass lying on road in Saket for 3 days",sanitation,high
+"Building collapse risk due to structural damage in old city area",public_safety,critical
+"Speed breaker missing paint markings on NH-44 causing accidents",roads_transport,medium
+"Contaminated water supply in Dwarka Sector 12 causing illness",water_supply,critical
+"Transformer sparking and making loud noise in Pitampura",electricity,high
+"Public toilet in terrible condition at Connaught Place bus stop",sanitation,medium
+"Chemical spill near factory area affecting nearby residential colony",public_safety,critical
+"Footpath broken and uneven near Anand Vihar metro station",roads_transport,medium
+"Low water pressure in Vasundhara Enclave for the past month",water_supply,medium
+"Electric pole tilting dangerously near Kamla Nagar market",electricity,high
+"Overflowing dustbins near Karol Bagh metro station attracting rats",sanitation,medium
+"Illegal parking blocking emergency vehicle access in Rohini Sector 7",public_safety,medium
+"Traffic signal not functioning at busy Pragati Maidan intersection",roads_transport,high
+"Bore well water has turned yellow in Ghaziabad Sector 4",water_supply,medium
+"Street lights flickering constantly in Defence Colony residential area",electricity,low
+"Drain clogged with plastic waste in Laxmi Nagar causing waterlogging",sanitation,high
+"Fire hydrant broken and non-functional near Sarojini Nagar market",public_safety,high
+"Dangerous curve on Faridabad highway has no warning signboard",roads_transport,high
+"Water meter showing incorrect readings in multiple houses Mayur Vihar",water_supply,medium
+"Electrical fire risk from damaged wiring in government school building",electricity,critical
+"Garbage dump site overflowing onto main road in Noida Sector 62",sanitation,high
+"Stray cattle causing traffic hazard on Outer Ring Road daily",public_safety,medium
+"Bridge railing broken on Yamuna flyover posing fall danger",roads_transport,critical
+"Sewage water mixing with drinking water supply in Shahdara",water_supply,critical
+"Power line sagging dangerously low over pedestrian walkway",electricity,critical
+"Construction debris dumped illegally on vacant plot in Dwarka",sanitation,medium
+"Explosion risk from leaking gas pipeline near Inderlok station",public_safety,critical
+"Potholes on approach road to AIIMS hospital causing ambulance delays",roads_transport,critical
+"Hand pump not working in village Rampura for over a month",water_supply,medium
+"Electricity bill showing 10x normal amount suspected meter fault",electricity,medium
+"Mosquito breeding in stagnant water near Safdarjung drain",sanitation,high
+"Unlicensed food stall using unsafe cooking practices near school",public_safety,medium
+"Road divider missing on Mathura Road near Badarpur causing head-on collision risk",roads_transport,high
+"Water supply pipeline rusted and leaking in Janakpuri C Block",water_supply,high
+"No electricity in entire ward 15 for over 24 hours",electricity,high
+"Septic tank overflowing in Mayapuri industrial area causing health hazard",sanitation,high
+"Sinkhole forming on main road near Moti Bagh residential area",public_safety,critical
+"Unmarked speed breakers on Gurgaon expressway causing vehicle damage",roads_transport,medium
+"Illegal water connection depleting supply for legitimate users in Tilak Nagar",water_supply,medium
+"Damaged electrical junction box left open near children play area",electricity,critical
+"Plastic waste burning in open near Okhla residential colony",sanitation,high
+"Toxic fumes from illegal factory operations in Bawana industrial area",public_safety,critical
+"Road cave-in near Chandni Chowk metro construction site",roads_transport,critical
+"Borewell water contaminated with heavy metals in Faridabad village",water_supply,critical
+"High tension wire touching tree branch in Vasant Vihar park",electricity,critical
+"Hospital medical waste dumped in municipal garbage area",sanitation,critical
+"Unauthorized construction weakening adjacent building structure in Shakarpur",public_safety,high
+"Bus stop shelter roof collapsed after storm in Janakpuri",roads_transport,high
+"Water logging in basement parking due to broken supply line Noida",water_supply,high
+"Generator diesel fumes entering apartments through ventilation in Greater Kailash",electricity,medium
+"Stray pigs roaming and spreading waste in Trilokpuri market",sanitation,medium
+"Drug needles found in public park near Hauz Khas village",public_safety,high
+"Narrow road blocked by encroachment near Jama Masjid area",roads_transport,medium
+"RO plant not functioning in government school Bhogal for 2 weeks",water_supply,medium
+"Short circuit in street light junction box causing sparks at night",electricity,high
+"Dead rats found near water tank in Tughlaqabad colony",sanitation,high
+"Missing manhole cover near busy market in Chandni Chowk",public_safety,high
+"Pedestrian crossing paint faded completely at ITO intersection",roads_transport,low
+"Irregular water supply timing causing inconvenience in Paschim Vihar",water_supply,low
+"Ceiling fan not working in government hospital OPD ward",electricity,medium
+"Urination on walls near residential area despite Swachh Bharat campaign",sanitation,low
+"Broken glass pieces scattered on jogging track in Nehru Park",public_safety,medium
+"Waterlogged underpass near Pragati Maidan making commute impossible",roads_transport,high
+"Water tanker mafia charging 5x rates in Sangam Vihar during shortage",water_supply,high
+"Electricity theft through illegal hookup in JJ colony Seemapuri",electricity,medium
+"Open defecation continuing near railway tracks in New Ashok Nagar",sanitation,medium
+"Drunk driving accident waiting to happen at unlit highway curve",public_safety,high
+"Auto rickshaw stand encroaching on pedestrian pathway in Karol Bagh",roads_transport,low
+"Community tap leaking continuously wasting water in Mongolpuri",water_supply,medium
+"Transformer oil leaking onto the ground in Ashok Vihar substation",electricity,high
+"Food waste from restaurants dumped in residential area drain Pandav Nagar",sanitation,medium
+"Electrocution risk from exposed cables near Rajiv Chowk underpass",public_safety,critical
+"Flyover construction debris not cleared from road in Sarita Vihar",roads_transport,medium
+"Overhead water tank in government building cracked and leaking Mukherjee Nagar",water_supply,high
+"Voltage fluctuation damaging appliances in entire Pitampura D Block",electricity,high
+"Blocked storm water drain causing street flooding in Patel Nagar",sanitation,high
+"Unauthorized firecracker storage in residential basement Burari",public_safety,critical
+"Cyclist lane occupied by parked vehicles on BRT corridor",roads_transport,low
+"Tap water has foul smell in Jahangirpuri E Block since last week",water_supply,medium
+"Broken electric meter hanging by wires outside house Geeta Colony",electricity,medium
+"Cattle dung accumulation on main road in rural Alipur village",sanitation,low
+"Ladder left on electrical tower accessible to children near school",public_safety,high
+"Road markings completely worn out on busy Vikas Marg intersection",roads_transport,medium
+"Pipeline burst causing water fountain on road in Punjabi Bagh",water_supply,high
+"Solar street lights installed but never turned on in Dwarka Sector 23",electricity,low
+"Overflowing public urinal near Kashmere Gate bus terminal",sanitation,high
+"Structural crack in overhead metro bridge pillar near Rajouri Garden",public_safety,critical
+"Truck parking on residential street blocking access in Model Town",roads_transport,medium
+"No water connection given despite application 6 months ago in Narela",water_supply,medium
+"Prepaid electricity meter not accepting recharge in Shalimar Bagh",electricity,medium
+"Sewage drain cover broken in busy Lajpat Nagar market causing fall risk",sanitation,high
+"Stray monkey attacks reported multiple times near Tughlaqabad fort area",public_safety,medium
+"Sharp metal debris on highway after accident not cleared Ghazipur",roads_transport,high
+"Water supply tanker delivering dirty water in Sultanpuri",water_supply,high
+"Power transformer humming loudly vibrating walls of adjacent house",electricity,medium
+"Bio-medical waste seen in regular garbage dump near Max Hospital area",sanitation,critical
+"Flood emergency in low-lying areas of Yamuna Pushta after heavy rains",public_safety,critical
+"Broken guard rail on elevated highway section near Mahipalpur",roads_transport,high
+"Well water level dangerously low in drought-affected village Sohna",water_supply,high
+"Illegal electricity hookup causing fire risk in Kathputli Colony",electricity,high
+"Foul smell from meat shop waste dumped in open drain Jangpura",sanitation,medium
+"Loose boulder on hillside road threatening vehicles below in Shimla highway",public_safety,high
+"Traffic congestion due to illegal market encroachment in Laxmi Nagar",roads_transport,medium
+"Chlorine level too high in treated water supply Dwarka Phase 2",water_supply,medium
+"Street light pole rusted at base about to fall in Mayur Vihar Phase 1",electricity,high
+"Rats infestation in grain storage godown at Azadpur Mandi",sanitation,high
+"Bridge collapse risk from erosion of support pillars near Wazirabad bridge",public_safety,critical
+"Road surface melting in extreme heat making driving hazardous in Gurgaon",roads_transport,medium
+"Submersible pump stolen from community borewell in Sangam Vihar",water_supply,medium
+"Frequent tripping of circuit breaker in entire Rohini Sector 11",electricity,medium
+"Heaps of e-waste dumped in vacant plot near Nehru Place",sanitation,medium
+"Carbon monoxide from generator in basement parking posing health risk in Vasant Kunj",public_safety,high
+"Cracked cement road creating tripping hazard for elderly in Lodhi Colony",roads_transport,medium
+"Rainwater harvesting system not maintained in government complex CGO Complex",water_supply,low
+"Faulty wiring causing flickering lights in municipal community hall Shahdara",electricity,medium
+"Drain water stagnating on football ground in Ambedkar Stadium area",sanitation,medium
+"Armed robbery reported multiple times on isolated stretch near Sultanpur",public_safety,high
+"Missing reflectors on road curves in Aravalli biodiversity park area",roads_transport,medium
+"Water ATM machine broken and non-functional at Rajiv Chowk metro",water_supply,low
+"Electricity department ignoring complaint about faulty meter for 3 months",electricity,medium
+"Illegal dumping of construction material into Najafgarh drain",sanitation,high
+"Broken street railing near school zone creating child safety risk",public_safety,high
+"Dangerous intersection with no signal or stop sign in Okhla Phase 2",roads_transport,high
+"Sewage contaminating groundwater source in Mehrauli village",water_supply,critical
+"Three-phase power supply issue damaging motors in Okhla Industrial Area",electricity,high
+"Dead fish floating in Yamuna river near Wazirabad indicating pollution",sanitation,critical
+"Electrical fire broke out in distribution panel of government building",electricity,critical
+"Railway crossing gate malfunctioning not closing during train passage",roads_transport,critical
+"Tanker water supplied to colony has visible sediment and debris",water_supply,high
+"Multiple street lights not working making Hauz Khas flyover dark and unsafe",electricity,high
+"Heaps of demolition waste blocking drainage in Saket J Block",sanitation,high
+"Abandoned vehicle with leaking fuel parked near residential area",public_safety,high
+"Footpath tiles missing creating tripping hazard at Connaught Place",roads_transport,medium
+"Community water filter not replaced for 6 months in Mangolpuri",water_supply,medium
+"Meter reader not visiting for 3 months sending estimated bills in Rohini",electricity,low
+"Open burning of leaves and garden waste in Chanakyapuri daily",sanitation,medium
+"Unsecured construction site with deep pit near footpath in Noida Sector 18",public_safety,high
+"Bus route diverted without notice causing commuter hardship in Dwarka",roads_transport,low
+"Overhead tank cleaning not done for over a year in JNU campus",water_supply,medium
+"Loose hanging wire from electricity pole touching metal gate of house",electricity,critical
+"Clogged gutter causing mosquito breeding and dengue cases in Sangam Vihar",sanitation,high
+"Dog bite victim unable to find anti-rabies vaccine at PHC Najafgarh",public_safety,high
+"Narrow lane blocked by wrongly placed electric pole in Chandni Chowk",roads_transport,medium
+"Water billing system error charging for supply never received in Jahangirpuri",water_supply,low
+"AC outdoor units dripping water on pedestrians from commercial building",electricity,low
+"Overflowing garbage near Akshardham temple affecting tourist experience",sanitation,medium
+"Unattended bag found near crowded Sarojini Nagar market entrance",public_safety,high
+"Crumbling retaining wall on hillside road near Shimla bypass",roads_transport,high
+"Leaking underground water pipe causing road erosion in Defence Colony",water_supply,high
+"Power backup generator running 24/7 causing noise pollution Lajpat Nagar market",electricity,medium
+"Waste burning at landfill site creating toxic smoke cloud over Ghazipur",sanitation,critical
+"Street vendor gas cylinder without safety valve near Dilli Haat entrance",public_safety,critical
+"Worn out road markings at school zone crossing near DPS RK Puram",roads_transport,medium
+"Municipality water supply has brown color in Uttam Nagar for a week",water_supply,high
+"Illegal power tapping from streetlight pole in unauthorized colony",electricity,medium
+"Animal carcass decomposing near water supply pipeline in Wazirabad area",sanitation,critical
+"Unsafe playground equipment with broken swings in municipal park Pitampura",public_safety,medium
+"Service road pothole caused tire burst and accident near Dhaula Kuan",roads_transport,high
+"Reverse osmosis plant in community center not purifying water properly",water_supply,medium
+"Circuit breaker panel exposed to rain in outdoor installation Rohini",electricity,high
+"Plastic bags clogging drainage system causing flooding in Moti Nagar",sanitation,high
+"Structural damage visible in government school building after earthquake tremors",public_safety,critical
+"Rumble strips needed at dangerous blind curve on GT Karnal Road",roads_transport,medium
+"Groundwater extraction without permission depleting water table in Chhatarpur",water_supply,high
+"Frequent short circuits in old wiring of municipal office Tis Hazari",electricity,high
+"Night soil being dumped in open near Bhalswa landfill site",sanitation,high
+"Unregulated LPG cylinder storage in market basement Kamla Nagar posing explosion risk",public_safety,critical
+"Damaged crash barrier on Barapullah elevated road after accident",roads_transport,high
+"Well water turned green indicating algae contamination in rural Delhi",water_supply,medium
+"Substation flooding during monsoon causing power outage risk in Dwarka",electricity,high
+"Napkin vending machine and incinerator missing from public women toilet Saket",sanitation,medium
+"Illegal mining creating dangerous cliff near village path in Aravalli",public_safety,high
+"Traffic light timing too short for pedestrians at AIIMS crossing",roads_transport,medium
+"Pipeline corrosion causing water quality degradation in Vasant Kunj",water_supply,medium
+"Emergency power supply to hospital frequently failing in Safdarjung",electricity,critical
+"Composting facility emitting unbearable odor near residential Dwarka Sector 10",sanitation,high
+"Children playing near unfenced high-voltage substation in Mundka",public_safety,critical
+"Loose gravel on newly paved road causing motorcycle accidents in Narela",roads_transport,high
+"Delay in new water connection approval despite completing all formalities",water_supply,low
+"Smart meter installed but not syncing data showing error in Punjabi Bagh",electricity,low
+"Street sweepers not deployed in ward 42 for entire week",sanitation,medium
+"Cracked wall of water reservoir on rooftop of 5-story building Kamla Nagar",public_safety,high
+"Potholes along Outer Ring Road near IT Park causing bike skids",roads_transport,high
+"Broken guardrail on flyover ramp posing danger to motorists",roads_transport,high
+"Faded zebra crossing near school zone creating pedestrian risk",roads_transport,medium
+"Water pipeline burst near Sector 22 market wasting clean water",water_supply,high
+"Foul odor and muddy tap water reported in Indiranagar Block C",water_supply,high
+"Overhead water tank leaking continuously in Municipal Colony",water_supply,medium
+"High voltage fluctuation damaging home appliances in Patel Nagar",electricity,high
+"Exposed live wire near bus shelter sparks during drizzle",electricity,critical
+"Unscheduled power outage in Old Town lasting since midnight",electricity,high
+"Drains overflowing with sludge near community health center",sanitation,high
+"Garbage dump catching fire and emitting toxic smoke near school",sanitation,critical
+"Sweeping not done in Lane 4 of Shastri Nagar for ten days",sanitation,low
+"Gas leak smell near commercial cylinder godown in Gandhi Market",public_safety,critical
+"Damaged boundary wall of government school leaning onto footpath",public_safety,high
+"Non-functional CCTV cameras and dark alley behind railway station",public_safety,medium
+"Deep potholes on main road making driving unsafe for commuters",roads_transport,high
+"Broken road divider and damaged asphalt near railway crossing",roads_transport,medium
+"Traffic signal malfunction causing huge traffic jam at junction",roads_transport,high
+"Damaged pavement and uneven footpath outside hospital gate",roads_transport,medium
+"Highway bridge surface cracked and needing urgent road repair",roads_transport,high
+"No street signage or speed breaker markings on school road",roads_transport,medium
+"Road flooded due to poor road slope and broken curb",roads_transport,medium
+"Asphalt peeling off newly laid arterial road in Ward 7",roads_transport,low
+"Collapsed culvert blocking vehicle movement on link road",roads_transport,critical
+"Bus shelter damaged and benches broken at central bus stand",roads_transport,low
+"No water supply in residential block since morning",water_supply,high
+"Drinking water tap emitting muddy and smelly water",water_supply,high
+"Main water pipeline leaking heavily near market square",water_supply,high
+"Low water pressure in upper floors of housing society",water_supply,medium
+"Water supply timings irregular and insufficient for families",water_supply,medium
+"Contaminated tap water causing stomach illness in ward",water_supply,critical
+"Broken municipal water valve flooding street corner",water_supply,high
+"Borewell motor burnt out leaving colony without water",water_supply,high
+"Water tanker not reaching remote lane despite complaints",water_supply,medium
+"Rusty water pipe leaking near primary school gate",water_supply,medium
+"Frequent power outages and voltage drop in evening hours",electricity,high
+"Street light pole damaged and lights off along entire lane",electricity,medium
+"Transformer sparking and tripping every hour in colony",electricity,high
+"No electricity supply for 12 hours after light rain",electricity,high
+"Electric meter box broken with loose wires outside building",electricity,high
+"Exposed live wire hanging low over busy footpath",electricity,critical
+"Power fluctuation burning television and fridge motors",electricity,high
+"Dark stretch due to non-functional LED street lights",electricity,medium
+"Overhead power cable snapped and lying on parked cars",electricity,critical
+"Substation feeder fault causing prolonged blackout",electricity,high
+"Garbage pile uncollected for five days outside apartment gate",sanitation,high
+"Blocked sewage drain overflowing onto street and footpath",sanitation,high
+"Overflowing community dustbin attracting stray dogs and flies",sanitation,medium
+"Sanitation workers not sweeping lane or clearing waste",sanitation,medium
+"Public toilet clogged and unhygienic near railway station",sanitation,high
+"Stagnant drain water breeding mosquitoes in residential lane",sanitation,high
+"Waste dumping on vacant plot creating foul stench",sanitation,medium
+"Sewage backflow entering ground floor houses in sector",sanitation,critical
+"Drainage manhole overflowing with filth near school gate",sanitation,high
+"Plastic trash and wet garbage scattered across market street",sanitation,medium
+"Gas leak detected from underground pipeline near apartments",public_safety,critical
+"Old dilapidated wall showing structural damage near footpath",public_safety,critical
+"Broken streetlight and unsafe dark alley near women hostel",public_safety,high
+"Open electrical pit without barricade posing safety hazard",public_safety,critical
+"Stray aggressive dogs attacking pedestrians near park gate",public_safety,high
+"Missing safety railing on pedestrian overpass above highway",public_safety,high
+"Illegal chemical storage emitting toxic fumes in colony",public_safety,critical
+"Fire safety exit blocked in commercial market complex",public_safety,critical
+"Fallen tree branch blocking emergency access lane",public_safety,medium
+"Damaged CCTV camera at main market square leaving blind spot",public_safety,low
