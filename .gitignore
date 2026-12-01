@@ -10,7 +10,10 @@ venv/
 
 # Environment
 .env
+.env*.local
 backend/.env
+frontend/.env
+.vercel
 
 # Database
 *.db

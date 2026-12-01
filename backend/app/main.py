@@ -8,9 +8,11 @@ from fastapi.responses import JSONResponse
 
 import app.models  # noqa: F401 - register all ORM models with Base.metadata
 from app.api.v1 import admin, auth, complaints, health
+from app.core.bootstrap import seed_database
 from app.core.config import settings
-from app.core.database import Base, engine
+from app.core.database import Base, SessionLocal, engine
 from app.core.security import validate_csrf_token
+from app.models.department import Department
 
 _CSRF_EXEMPT_PATHS = {
     "/api/v1/auth/login",
@@ -18,11 +20,28 @@ _CSRF_EXEMPT_PATHS = {
     "/api/v1/auth/forgot-password",
 }
 _STATE_CHANGING_METHODS = {"POST", "PATCH", "PUT", "DELETE"}
+_db_initialized = False
+
+
+def _ensure_initialized() -> None:
+    """Create tables and auto-seed demo data if empty (safe for serverless cold starts)."""
+    global _db_initialized
+    if _db_initialized:
+        return
+    Base.metadata.create_all(bind=engine)
+    if settings.AUTO_SEED_ON_EMPTY:
+        db = SessionLocal()
+        try:
+            if db.query(Department).count() == 0:
+                seed_database(db, verbose=False)
+        finally:
+            db.close()
+    _db_initialized = True
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
+    _ensure_initialized()
     yield
 
 
@@ -40,12 +59,15 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "X-CSRF-Token", "Accept"],
+    expose_headers=["X-CSRF-Token"],
 )
 
 
 @app.middleware("http")
 async def csrf_protection_middleware(request: Request, call_next):
-    """Enforce Double-Submit CSRF validation on state-changing requests with session cookies."""
+    """Ensure DB initialization on cold start and enforce CSRF on cookie-authenticated mutations."""
+    _ensure_initialized()
+
     if (
         request.method in _STATE_CHANGING_METHODS
         and request.url.path.startswith("/api/")
@@ -74,6 +96,17 @@ async def safe_exception_handler(request: Request, exc: Exception):
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={"detail": "An internal error occurred. Please try again later."},
     )
+
+
+@app.get("/")
+def root():
+    """Root status endpoint."""
+    return {
+        "name": settings.APP_NAME,
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/api/v1/health",
+    }
 
 
 app.include_router(health.router)

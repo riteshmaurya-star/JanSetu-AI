@@ -147,6 +147,32 @@ def main():
     joblib.dump(pipeline, model_output_path)
     print(f"\nModel saved to: {model_output_path}")
 
+    # Export lightweight pure-Python JSON artifact for serverless deployment (Vercel)
+    vectorizer = pipeline.named_steps["tfidf"]
+    classifier = pipeline.named_steps["classifier"]
+    lite_artifact = {
+        "model_version": "1.0.0",
+        "classes": [str(c) for c in classifier.classes_],
+        "vocabulary": {str(k): int(v) for k, v in vectorizer.vocabulary_.items()},
+        "idf": [float(x) for x in vectorizer.idf_],
+        "coef": [[float(w) for w in row] for row in classifier.coef_],
+        "intercept": [float(b) for b in classifier.intercept_],
+        "stop_words": sorted(list(vectorizer.get_stop_words() or [])),
+        "ngram_range": list(vectorizer.ngram_range),
+    }
+
+    lite_path = artifacts_dir / "category_model_lite.json"
+    with open(lite_path, "w", encoding="utf-8") as f:
+        json.dump(lite_artifact, f, ensure_ascii=False)
+    print(f"Lite JSON model saved to: {lite_path}")
+
+    backend_ai_assets = ai_dir.parent / "backend" / "app" / "ai_assets"
+    backend_ai_assets.mkdir(parents=True, exist_ok=True)
+    backend_lite_path = backend_ai_assets / "category_model_lite.json"
+    with open(backend_lite_path, "w", encoding="utf-8") as f:
+        json.dump(lite_artifact, f, ensure_ascii=False)
+    print(f"Backend bundled lite model saved to: {backend_lite_path}")
+
     # ------------------------------------------------------------------
     # 7. Save metadata
     # ------------------------------------------------------------------

@@ -1,6 +1,6 @@
 {
   "model_version": "1.0.0",
-  "trained_at": "2026-11-29T10:19:10.061678+00:00",
+  "trained_at": "2026-12-01T10:34:15.447161+00:00",
   "classes": [
     "electricity",
     "public_safety",

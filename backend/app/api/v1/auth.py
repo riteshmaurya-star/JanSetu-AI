@@ -27,9 +27,15 @@ class ForgotPasswordRequest(BaseModel):
     email: EmailStr
 
 
+def _cookie_policy() -> tuple[bool, str]:
+    is_secure = settings.is_production or settings.CROSS_SITE_COOKIES
+    samesite = "none" if settings.CROSS_SITE_COOKIES else "lax"
+    return is_secure, samesite
+
+
 def _set_auth_cookies(response: Response, user: User) -> str:
     """Attach HttpOnly session cookie and readable CSRF cookie."""
-    is_prod = settings.APP_ENV.lower() == "production"
+    is_secure, samesite = _cookie_policy()
     session_token = create_session_token(user.id, user.role)
     csrf_token = generate_csrf_token()
 
@@ -37,8 +43,8 @@ def _set_auth_cookies(response: Response, user: User) -> str:
         key="session",
         value=session_token,
         httponly=True,
-        samesite="lax",
-        secure=is_prod,
+        samesite=samesite,
+        secure=is_secure,
         path="/",
         max_age=86400,
     )
@@ -46,11 +52,12 @@ def _set_auth_cookies(response: Response, user: User) -> str:
         key="csrf_token",
         value=csrf_token,
         httponly=False,
-        samesite="lax",
-        secure=is_prod,
+        samesite=samesite,
+        secure=is_secure,
         path="/",
         max_age=86400,
     )
+    response.headers["X-CSRF-Token"] = csrf_token
     return csrf_token
 
 
@@ -157,17 +164,18 @@ def get_me(current_user: User = Depends(get_current_user)):
 @router.get("/csrf-token", response_model=CSRFTokenResponse)
 def get_csrf_token(response: Response):
     """Generate and set a fresh CSRF token cookie."""
-    is_prod = settings.APP_ENV.lower() == "production"
+    is_secure, samesite = _cookie_policy()
     token = generate_csrf_token()
     response.set_cookie(
         key="csrf_token",
         value=token,
         httponly=False,
-        samesite="lax",
-        secure=is_prod,
+        samesite=samesite,
+        secure=is_secure,
         path="/",
         max_age=86400,
     )
+    response.headers["X-CSRF-Token"] = token
     return CSRFTokenResponse(csrf_token=token)
 
 

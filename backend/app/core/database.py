@@ -7,12 +7,13 @@ from sqlalchemy.orm import Session, sessionmaker, DeclarativeBase
 
 from app.core.config import settings
 
+_db_url = settings.effective_database_url
 _connect_args: dict = {}
-if settings.DATABASE_URL.startswith("sqlite"):
+if _db_url.startswith("sqlite"):
     _connect_args = {"check_same_thread": False}
 
 engine = create_engine(
-    settings.DATABASE_URL,
+    _db_url,
     connect_args=_connect_args,
     echo=False,
     pool_pre_ping=True,

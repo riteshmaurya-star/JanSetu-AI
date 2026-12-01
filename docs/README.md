@@ -60,3 +60,25 @@ pytest -v
 | **Admin** | `admin@jansetu.ai` | `Admin@123456` |
 | **Officer** (Roads & Transport) | `officer@jansetu.ai` | `Officer@123456` |
 | **Citizen** | Publicly register at `/register` | Any 8+ char password |
+
+---
+
+## Deploying to Vercel
+
+### Option A: Single Monorepo Project (Recommended)
+Deploying from the **repository root** keeps the React frontend and FastAPI backend on the **same origin** (so `HttpOnly`, `SameSite=Lax` cookies and CSRF tokens work seamlessly across all browsers).
+
+1. Push the repository to GitHub/GitLab/Bitbucket.
+2. Import the repository in Vercel with **Root Directory** set to `.` (default).
+   - Vercel automatically uses the root [`vercel.json`](../vercel.json), [`api/index.py`](../api/index.py), and [`requirements.txt`](../requirements.txt).
+3. Add Environment Variables in Vercel Project Settings:
+   - `SESSION_SECRET`: Generate a strong random string (`python -c "import secrets; print(secrets.token_urlsafe(48))"`).
+   - `APP_ENV`: `production`
+   - `DEBUG`: `false`
+   - `DATABASE_URL`: Recommended — connect a managed PostgreSQL database (e.g. Neon, Supabase, or Vercel Postgres) such as `postgresql://user:pass@host/db?sslmode=require`. *(If omitted, Vercel previews automatically fall back to `/tmp/jansetu.db` with auto-seeded demo accounts, though `/tmp` storage is ephemeral across cold starts.)*
+   - `CORS_ORIGINS`: `https://your-app-name.vercel.app`
+4. Deploy! All `/api/*` requests route to FastAPI while all SPA routes serve `frontend/dist`.
+
+### Option B: Separate `frontend` & `backend` Vercel Projects
+- **Backend Project**: Set Root Directory to `backend` (uses `backend/vercel.json` and `backend/requirements.txt`). Set `DATABASE_URL`, `SESSION_SECRET`, `APP_ENV=production`, `CORS_ORIGINS=https://your-frontend.vercel.app`, and `CROSS_SITE_COOKIES=true`.
+- **Frontend Project**: Set Root Directory to `frontend` (uses `frontend/vercel.json`). Set `VITE_API_BASE_URL=https://your-backend.vercel.app`.

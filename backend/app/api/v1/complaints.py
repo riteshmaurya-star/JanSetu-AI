@@ -50,10 +50,7 @@ ALLOWED_MIME_TYPES = {"image/jpeg", "image/png", "image/webp"}
 
 
 def _get_upload_dir() -> Path:
-    base = Path(__file__).resolve().parents[3]
-    upload_dir = Path(settings.UPLOAD_DIR)
-    if not upload_dir.is_absolute():
-        upload_dir = base / upload_dir
+    upload_dir = settings.effective_upload_dir
     upload_dir.mkdir(parents=True, exist_ok=True)
     return upload_dir.resolve()
 

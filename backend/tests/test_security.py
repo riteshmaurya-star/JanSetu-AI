@@ -99,3 +99,26 @@ def test_citizen_cannot_access_admin_endpoints(client):
     register_citizen(client, "nonadmin@example.com", "Regular Citizen")
     assert client.get("/api/v1/admin/metrics").status_code == 403
     assert client.get("/api/v1/admin/audit-logs").status_code == 403
+
+
+def test_vercel_entrypoint_and_config_normalization(monkeypatch):
+    import sys
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[2]
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+
+    from api.index import app as vercel_app
+    from app.core.config import Settings
+
+    assert vercel_app is not None
+
+    monkeypatch.setenv("VERCEL", "1")
+    s = Settings(DATABASE_URL="sqlite:///./jansetu.db", UPLOAD_DIR="private_uploads")
+    assert s.is_vercel is True
+    assert s.effective_database_url == "sqlite:////tmp/jansetu.db"
+    assert s.effective_upload_dir.as_posix() == "/tmp/private_uploads"
+
+    pg = Settings(DATABASE_URL="postgres://user:pass@ep-demo.neon.tech/neondb")
+    assert pg.effective_database_url == "postgresql+psycopg://user:pass@ep-demo.neon.tech/neondb"

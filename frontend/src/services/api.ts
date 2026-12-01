@@ -11,13 +11,21 @@ import type {
   User,
 } from "@/types";
 
-const API_BASE = "/api/v1";
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+const API_BASE = `${API_ORIGIN}/api/v1`;
+
+// In-memory CSRF fallback for cross-origin separate-project deployments (never stored in localStorage)
+let memoryCsrfToken: string | null = null;
 
 function getCookie(name: string): string | null {
   const matches = document.cookie.match(
     new RegExp("(?:^|; )" + name.replace(/([.$?*|{}()[\]\\/+^])/g, "\\$1") + "=([^;]*)")
   );
   return matches ? decodeURIComponent(matches[1]) : null;
+}
+
+function getActiveCsrfToken(): string | null {
+  return getCookie("csrf_token") || memoryCsrfToken;
 }
 
 export class APIError extends Error {
@@ -41,12 +49,14 @@ async function fetchAPI(url: string, options: RequestInit = {}): Promise<Respons
 
   const method = (options.method || "GET").toUpperCase();
   if (["POST", "PATCH", "PUT", "DELETE"].includes(method)) {
-    let csrfToken = getCookie("csrf_token");
+    let csrfToken = getActiveCsrfToken();
     if (!csrfToken) {
-      // Seed CSRF cookie if missing before state-changing call
+      // Seed CSRF cookie/header if missing before state-changing call
       try {
-        await fetch(`${API_BASE}/auth/csrf-token`, { credentials: "include" });
-        csrfToken = getCookie("csrf_token");
+        const csrfRes = await fetch(`${API_BASE}/auth/csrf-token`, { credentials: "include" });
+        const headerToken = csrfRes.headers.get("X-CSRF-Token");
+        if (headerToken) memoryCsrfToken = headerToken;
+        csrfToken = getActiveCsrfToken();
       } catch {
         // ignore
       }
@@ -61,6 +71,11 @@ async function fetchAPI(url: string, options: RequestInit = {}): Promise<Respons
     headers,
     credentials: "include",
   });
+
+  const respCsrf = response.headers.get("X-CSRF-Token");
+  if (respCsrf) {
+    memoryCsrfToken = respCsrf;
+  }
 
   if (!response.ok) {
     let detail = `Request failed with status ${response.status}`;

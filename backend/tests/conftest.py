@@ -113,9 +113,11 @@ def client(db_session_factory, tmp_path, monkeypatch):
     _login_limiter._store.clear()
     _register_limiter._store.clear()
 
-    # Isolate file uploads to pytest tmp_path
+    # Isolate file uploads to pytest tmp_path and skip touching disk DB
     from app.core import config
+    import app.main as main_mod
     monkeypatch.setattr(config.settings, "UPLOAD_DIR", str(tmp_path / "private_uploads"))
+    monkeypatch.setattr(main_mod, "_db_initialized", True)
 
     def override_get_db():
         db = db_session_factory()

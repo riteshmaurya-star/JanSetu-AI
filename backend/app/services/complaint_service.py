@@ -49,19 +49,25 @@ _predictor = None
 
 
 def get_ai_predictor():
-    """Lazy-load the trained GrievancePredictor from ai/inference/predictor.py."""
+    """Lazy-load the grievance predictor (uses zero-dep LiteGrievancePredictor for serverless compatibility)."""
     global _predictor
     if _predictor is not None:
         return _predictor
 
-    repo_root = Path(__file__).resolve().parents[3]
-    if str(repo_root) not in sys.path:
-        sys.path.insert(0, str(repo_root))
+    try:
+        from app.services.ai_inference import LiteGrievancePredictor
 
-    from ai.inference.predictor import GrievancePredictor
+        _predictor = LiteGrievancePredictor.load_default()
+        return _predictor
+    except FileNotFoundError:
+        repo_root = Path(__file__).resolve().parents[3]
+        if str(repo_root) not in sys.path:
+            sys.path.insert(0, str(repo_root))
 
-    _predictor = GrievancePredictor.load_default()
-    return _predictor
+        from ai.inference.predictor import GrievancePredictor
+
+        _predictor = GrievancePredictor.load_default()
+        return _predictor
 
 
 def run_ai_prediction(title: str, description: str) -> dict:
